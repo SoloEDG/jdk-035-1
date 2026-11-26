@@ -3,7 +3,15 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "scripts": { "dev": "vite", "typecheck": "vue-tsc --noEmit", "build": "vite build" },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "vite build",
+    "test:level": "esbuild scripts/verify-level.ts --bundle --platform=node --format=esm --alias:@=./src --outfile=node_modules/.cache/verify-level.mjs && node node_modules/.cache/verify-level.mjs",
+    "test:rules": "esbuild scripts/verify-rules.ts --bundle --platform=node --format=esm --alias:@=./src --outfile=node_modules/.cache/verify-rules.mjs && node node_modules/.cache/verify-rules.mjs",
+    "test:component": "node scripts/bundle-component-test.mjs && node node_modules/.cache/verify-component.cjs",
+    "test": "npm run test:level && npm run test:rules && npm run test:component"
+  },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.2.8",
     "@fontsource/ibm-plex-mono": "^5.2.7",
@@ -14,6 +22,8 @@
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.4",
     "@vue/compiler-sfc": "^3.5.13",
+    "esbuild-plugin-vue3": "^0.5.1",
+    "jsdom": "^24.1.3",
     "typescript": "~5.8.3",
     "vite": "^6.4.0",
     "vue-tsc": "^2.2.10"

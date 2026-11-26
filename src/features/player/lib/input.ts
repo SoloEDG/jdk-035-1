@@ -1,4 +1,5 @@
-import type { Command, Stance } from "@/shared/world";
+import type { Rotation, Stance } from "@/shared/world";
+import type { Command } from "@/shared/world";
 
 const commands: Record<string, Command> = {
   arrowup: { type: "move", direction: "north" },
@@ -15,10 +16,25 @@ const commands: Record<string, Command> = {
 
 const modes: Record<string, Stance> = { "1": "crouch", "2": "walk", "3": "dash" };
 
-export function keyboardIntent(event: KeyboardEvent) {
+const rotations: Record<string, Rotation> = {
+  q: "ccw",
+  e: "cw"
+};
+
+export interface KeyboardIntent {
+  command?: Command;
+  stance?: Stance;
+  rotation?: Rotation;
+  confirm?: boolean;
+  cancel?: boolean;
+}
+
+export function keyboardIntent(event: KeyboardEvent): KeyboardIntent | null {
   if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return null;
   if (event.target instanceof HTMLElement && event.target.closest("input, textarea, select, [contenteditable]")) return null;
   if (event.key === " " && event.target instanceof HTMLElement && event.target.closest("button")) return null;
   const key = event.key.toLowerCase();
-  return { command: commands[key], stance: modes[key] };
+  if (key === "enter") return { confirm: true };
+  if (key === "escape" || key === "esc") return { cancel: true };
+  return { command: commands[key], stance: modes[key], rotation: rotations[key] };
 }

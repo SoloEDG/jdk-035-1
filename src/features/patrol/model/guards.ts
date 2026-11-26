@@ -18,7 +18,7 @@ export const modeLabels: Record<GuardMode, string> = {
 export function createGuards(level: Level): Guard[] {
   return level.routes.map((route) => ({
     route,
-    cell: route.points[0],
+    cell: { x: route.points[0].x, y: route.points[0].y },
     facing: route.facing,
     mode: "patrol",
     nextPoint: 1 % route.points.length,

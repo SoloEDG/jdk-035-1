@@ -5,5 +5,7 @@ export const terrainRules = {
   wall: { label: "墙壁", passable: false, opaque: true, noise: 0, dampening: Infinity },
   shelf: { label: "档案架", passable: false, opaque: true, noise: 0, dampening: Infinity },
   metal: { label: "金属板", passable: true, opaque: false, noise: 2, dampening: 1 },
-  mat: { label: "软垫", passable: true, opaque: false, noise: -2, dampening: 2 }
+  mat: { label: "软垫", passable: true, opaque: false, noise: -2, dampening: 2 },
+  door: { label: "舱门", passable: true, opaque: false, noise: 1, dampening: 1 },
+  panel: { label: "旋转开关", passable: true, opaque: false, noise: 0, dampening: 1 }
 } satisfies Record<Terrain, { label: string; passable: boolean; opaque: boolean; noise: number; dampening: number }>;
